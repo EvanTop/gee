@@ -15,6 +15,8 @@ macOS 14+｜原生 AppKit 绘制｜无第三方依赖｜菜单栏常驻
 
 ![分区外观（浅色壁纸）](docs/shot-zones-light.png)
 
+<img width="322" height="334" alt="image" src="https://github.com/user-attachments/assets/377d6e73-9a50-403b-bed1-9dc494c96800" />
+
 ## 它是什么
 
 桌面上可以摆几块几乎看不见的半透明分区，每块绑定一个真实文件夹。
