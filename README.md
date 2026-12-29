@@ -1,5 +1,10 @@
 # Gee
 
+[![最新版本](https://img.shields.io/github/v/release/EvanTop/gee?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=black)](https://github.com/EvanTop/gee/releases/latest)
+[![macOS 14+](https://img.shields.io/badge/macOS-14%2B-black)](https://github.com/EvanTop/gee/releases/latest)
+[![MIT](https://img.shields.io/badge/license-MIT-black)](./LICENSE)
+[![下载量](https://img.shields.io/github/downloads/EvanTop/gee/total?label=%E4%B8%8B%E8%BD%BD&color=black)](https://github.com/EvanTop/gee/releases)
+
 把桌面变成文件夹的收纳分区 —— 拖入即移动，不留副本，不占 Dock。
 
 macOS 14+｜原生 AppKit 绘制｜无第三方依赖｜菜单栏常驻
@@ -39,7 +44,7 @@ Gee 只做一件事：桌面上留几个「看得见但几乎不存在」的框�
 
 ### 下载安装包（推荐）
 
-直接下载：[**Gee-1.0.dmg**](https://github.com/EvanTop/gee/raw/main/releases/Gee-1.0.dmg)（348 KB，字节数 356551）
+直接下载：[**Gee-1.0.dmg**](https://github.com/EvanTop/gee/releases/download/Gee_v1.0/Gee-1.0.dmg)（348 KB，字节数 356551）
 
 - SHA-256：`8fc0fe42ec0c6f383442115bfaadf3da19f93f36e780aced005d66287f171f92`
 - 也可以在 [Releases](https://github.com/EvanTop/gee/releases) 里找对应版本。
