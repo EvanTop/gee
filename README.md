@@ -11,6 +11,9 @@ macOS 14+｜原生 AppKit 绘制｜无第三方依赖｜菜单栏常驻
 
 设计者：[Evan](https://evan.top)
 
+<img width="1920" height="1080" alt="11" src="https://github.com/user-attachments/assets/21f82d2c-9682-477e-8d1a-b720bbfb5c9b" />
+
+
 ![分区外观（深色壁纸）](docs/shot-zones-dark.png)
 
 ![分区外观（浅色壁纸）](docs/shot-zones-light.png)
