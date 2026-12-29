@@ -40,9 +40,7 @@ Gee 只做一件事：桌面上留几个「看得见但几乎不存在」的框�
 - **撤销**：误拖了一堆文件，菜单栏「撤销上次收纳」一次性退回原位。
 - **不碰系统**：不改 Finder 设置、不注入桌面、不需要辅助功能权限；只在你第一次拖文件时申请「桌面文件夹」访问。
 
-## 安装
-
-### 下载安装包（推荐）
+## 下载安装
 
 直接下载：[**Gee-1.0.dmg**](https://github.com/EvanTop/gee/releases/download/Gee_v1.0/Gee-1.0.dmg)（348 KB，字节数 356551）
 
@@ -61,20 +59,6 @@ xattr -dr com.apple.quarantine /Applications/Gee.app
 ```
 
 启动后 Gee 只在菜单栏出现图标（`LSUIElement`，不占 Dock），并在 `~/Desktop/Gee/` 下自动建一个「今日」分区。
-
-### 从源码构建
-
-需要 Xcode Command Line Tools（Swift 6 工具链）。仓库不依赖任何第三方库：
-
-```bash
-git clone https://github.com/EvanTop/gee.git
-cd gee
-./build.sh release      # swift build + 组装 dist/Gee.app + ad-hoc 签名
-./package.sh            # 可选：打成 dist/Gee-1.0.dmg 并输出 SHA-256
-open dist/Gee.app
-```
-
-`build.sh` 里的 `VERSION` 就是写入 `Info.plist` 的 `CFBundleShortVersionString`，改它即可改版本号；设置面板与「关于」面板显示的版本都从这一处读取，不会不同步。
 
 ## 版本更新
 
@@ -95,8 +79,6 @@ open dist/Gee.app
 - 当前版本号与「关于」窗口同源（`CFBundleShortVersionString`），检测到新版本时两处都会显示 `v1.0 → v1.1`。
 - 不做静默自动安装：任何替换动作都需要你点一次确认。
 - 也可以点「GitHub 仓库」打开仓库首页，手动去 Releases 下载。
-
-> 发新版本时：把 `build.sh` 里的 `VERSION` 改掉 → `./build.sh release && ./package.sh` → 把 `dist/Gee-<版本>.dmg` 放进仓库 `releases/` 目录（或挂到 GitHub Release 上）。Gee 会自动检测到。
 
 ## 使用
 
@@ -191,53 +173,12 @@ open dist/Gee.app
 - 改根目录只影响**之后新建**的分区，已有分区不搬家 —— 需要单独搬的用右键「移动文件夹到…」
 - 移除分区只删除分区视图，**不删除磁盘上的文件夹和文件**（会弹窗二次确认）。
 
-## 工程结构
-
-```
-gee/
-├── Package.swift               SwiftPM 工程（macOS 14+）
-├── build.sh                    编译 + 组装 .app + ad-hoc 签名
-├── package.sh                  生成分发用 .dmg（含 SHA-256）
-├── LICENSE                     MIT 许可
-├── Assets/AppIcon.icns         图标
-├── docs/                       README 截图
-├── releases/                   分发用 DMG（更新检查的备用通道）
-└── Sources/Gee/
-    ├── main.swift              启动入口（含 --render-* 离屏渲染）
-    ├── AppDelegate.swift       菜单栏、菜单项、启动检查更新
-    ├── ZoneController.swift    分区窗口生命周期、右键菜单、撤销
-    ├── ZoneWindow.swift        贴在桌面层的无边框面板
-    ├── ZoneContentView.swift   自绘材质、标题、图标网格、拖放
-    ├── ZoneModel.swift         分区模型、JSON 持久化、壁纸亮度采样
-    ├── FileOps.swift           真实移动、同名去重、撤销、图标
-    ├── Appearance.swift        档位 token（四个档位 × 明暗两套）
-    ├── SettingsPanel.swift     设置面板（外观、分区、收纳位置、版本更新）
-    ├── AboutPanel.swift        关于面板
-    ├── UpdateChecker.swift     GitHub Releases 检查、下载、替换重启
-    ├── LaunchAtLogin.swift     登录项登记
-    └── PreviewRenderer.swift   离屏渲染校验（--render-preview / -settings / -about）
-```
-
-![关于面板](docs/shot-about.png)
-
-## 自检渲染
-
-不进桌面也能验证绘制效果（CI 或改样式时很有用）：
-
-```bash
-./dist/Gee.app/Contents/MacOS/Gee --render-preview ./docs-preview   # 分区各档位 × 明暗
-./dist/Gee.app/Contents/MacOS/Gee --render-settings ./docs-preview  # 设置面板
-./dist/Gee.app/Contents/MacOS/Gee --render-about ./docs-preview     # 关于面板
-```
-
-会直接写出 PNG，不需要屏幕录制权限。
-
 ## 已知限制
 
 - 分区窗口压在桌面图标之上，所以分区覆盖范围内无法直接点到桌面图标（挪开即可）。
 - 毛玻璃用系统材质，模糊半径不可自定义。
 - 分区最小尺寸 200×140；拖拽缩放的握把 30×30，需要瞄一下右下角。
-- 只在自家 macOS 14 / 15 / 26 / 27 上验证过，未做 Intel 机型的实机测试（`swift build` 理论上通用）。
+- 只在自家 macOS 14 / 15 / 26 / 27 上验证过，未做 Intel 机型的实机测试（通用二进制理论上可运行）。
 - 更新走 GitHub API，未登录时有每小时 60 次的速率上限（Gee 自己也做了 6 小时节流，正常使用不会碰到）。
 
 ## 反馈

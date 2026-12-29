@@ -1,8 +1,0 @@
-dist/
-temp/
-*.dmg
-!releases/*.dmg
-.build/
-.swiftpm/
-Package.resolved
-.DS_Store
