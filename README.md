@@ -181,6 +181,12 @@ xattr -dr com.apple.quarantine /Applications/Gee.app
 - 只在自家 macOS 14 / 15 / 26 / 27 上验证过，未做 Intel 机型的实机测试（通用二进制理论上可运行）。
 - 更新走 GitHub API，未登录时有每小时 60 次的速率上限（Gee 自己也做了 6 小时节流，正常使用不会碰到）。
 
+## 点赞
+
+- 为我点赞和打赏(微信&支付宝二合一)：
+- ![pay](https://www.evan.xin/wp-content/uploads/2025/05/wechat-alipay.png)
+
+
 ## 反馈
 
 有 bug 或想法，欢迎开 [Issue](https://github.com/EvanTop/gee/issues)。
