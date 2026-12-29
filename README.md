@@ -39,7 +39,12 @@ Gee 只做一件事：桌面上留几个「看得见但几乎不存在」的框�
 
 ### 下载安装包（推荐）
 
-到 [Releases](https://github.com/EvanTop/gee/releases) 下载最新的 `Gee-x.y.z.dmg`，打开后把 `Gee.app` 拖进「应用程序」即可。
+直接下载：[**Gee-1.0.dmg**](https://github.com/EvanTop/gee/raw/main/releases/Gee-1.0.dmg)（348 KB）
+
+- SHA-256：`9063a8dfcca7d2781428d03c78454e59f7d8fa675d8901c4320387fb2411c7e0`
+- 也可以在 [Releases](https://github.com/EvanTop/gee/releases) 里找对应版本。
+
+打开 DMG 后，把 `Gee.app` 拖进「应用程序」即可。
 
 Gee 是 ad-hoc 签名的开源应用，**没有经过 Apple 公证**，所以首次打开时系统会提示「无法验证开发者」。处理方式：
 
@@ -70,13 +75,15 @@ open dist/Gee.app
 
 设置面板最下方有「版本更新」区，随应用启动静默检查一次（6 小时内不重复请求），也可以在设置里手动点按钮。
 
-- 检查源：`https://api.github.com/repos/EvanTop/gee/releases/latest`
-- 有新版本时，按钮变成「下载更新」；下载完成后变「重新启动并更新」，点一下就把当前 `Gee.app` 换成新版本并自动重启（旧版本移入废纸篓）。
+- 检查源（两条通道并行，取版本更高的那个）：
+  1. GitHub Release：`https://api.github.com/repos/EvanTop/gee/releases/latest`，下载资产里的 `.dmg`；
+  2. 仓库内 `releases/` 目录：`Gee-x.y.z.dmg`（还没建 Release 时也能更新）。
+- 有新版本时，按钮变成「下载更新」；下载完成后变「重新启动并更新」，点一下就把当前 `Gee.app` 换成新版本并自动重启（旧版本移入废纸篓，失败会回滚）。
 - 当前版本号与「关于」窗口同源（`CFBundleShortVersionString`），检测到新版本时两处都会显示 `v1.0 → v1.1`。
 - 不做静默自动安装：任何替换动作都需要你点一次确认。
-- 也可以直接点「GitHub 仓库」跳转 Releases 手动下载 DMG。
+- 也可以直接点「GitHub 仓库」跳转 Releases 手动下载。
 
-> 更新逻辑只用 GitHub Release 的 DMG 资源（优先 `Gee-<tag>.dmg`）。如果这次 Release 里没有 DMG，按钮会退化为「打开发布页」，由你手动下载。
+> 发新版本时：把 `build.sh` 里的 `VERSION` 改掉 → `./build.sh release && ./package.sh` → 把 `dist/Gee-x.y.z.dmg` 放进仓库 `releases/` 目录（或挂到 GitHub Release 上）。Gee 会自动检测到。
 
 ## 使用
 
@@ -180,6 +187,7 @@ gee/
 ├── package.sh                  生成分发用 .dmg（含 SHA-256）
 ├── Assets/AppIcon.icns         图标
 ├── docs/                       README 截图
+├── releases/                   分发用 DMG（更新检查的备用通道）
 └── Sources/Gee/
     ├── main.swift              启动入口（含 --render-* 离屏渲染）
     ├── AppDelegate.swift       菜单栏、菜单项、启动检查更新

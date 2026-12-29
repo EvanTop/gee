@@ -1,12 +1,8 @@
-# SwiftPM 构建产物
-.build/
-.swiftpm/
-Package.resolved
-
-# 打包输出（DMG 走 GitHub Releases 分发，不进仓库）
 dist/
 temp/
 *.dmg
-
-# macOS
+!releases/*.dmg
+.build/
+.swiftpm/
+Package.resolved
 .DS_Store

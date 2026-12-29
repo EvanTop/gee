@@ -20,6 +20,8 @@ final class UpdateChecker {
     static let repositoryURL = URL(string: "https://github.com/EvanTop/gee")!
     static let releasesPageURL = URL(string: "https://github.com/EvanTop/gee/releases")!
     private static let latestReleaseAPI = URL(string: "https://api.github.com/repos/EvanTop/gee/releases/latest")!
+    /// 仓库内 releases/ 目录：在还没建 GitHub Release 时用作安装包来源
+    private static let bundledDMGDirectoryAPI = URL(string: "https://api.github.com/repos/EvanTop/gee/contents/releases")!
 
     /// 状态变化通知（主线程投递）
     static let stateDidChange = Notification.Name("Gee.updateStateDidChange")
@@ -102,33 +104,61 @@ final class UpdateChecker {
         UserDefaults.standard.set(lastCheckedAt, forKey: Self.lastCheckKey)
         state = .checking
 
+        // 两个来源同时查：GitHub Release（正式发布）与仓库内的 releases/ 目录（未建 Release 时的备用通道）
+        let group = DispatchGroup()
+        var release: RemoteRelease?
+        var bundled: RemoteRelease?
+
+        group.enter()
+        fetchLatestRelease { result in
+            release = try? result.get()
+            group.leave()
+        }
+        group.enter()
+        fetchBundledDMG { value in
+            bundled = value
+            group.leave()
+        }
+        group.notify(queue: .main) { [weak self] in
+            guard let self else { return }
+            let candidates = [release, bundled].compactMap { $0 }
+            let best = candidates.max { Self.isVersion($1.latest, newerThan: $0.latest) }
+            self.isBusy = false
+            guard let best else {
+                // 两条通道都没有可用安装包：视为已是最新，不报错打扰用户
+                self.state = .upToDate(current: Self.currentVersion)
+                return
+            }
+            if Self.isVersion(best.latest, newerThan: Self.currentVersion) {
+                self.state = .available(latest: best.latest, download: best.download, page: best.page)
+            } else {
+                self.state = .upToDate(current: Self.currentVersion)
+            }
+        }
+    }
+
+    private struct RemoteRelease {
+        let latest: String
+        let download: URL?
+        let page: URL
+    }
+
+    /// 正式通道：GitHub Releases 的最新发布
+    private func fetchLatestRelease(completion: @escaping (Result<RemoteRelease, Error>) -> Void) {
         var request = URLRequest(url: Self.latestReleaseAPI)
         request.timeoutInterval = 15
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         request.setValue("Gee/\(Self.currentVersion)", forHTTPHeaderField: "User-Agent")
 
-        URLSession.shared.dataTask(with: request) { [weak self] data, response, error in
-            guard let self else { return }
-
-            func finish(_ next: UpdateState) {
-                DispatchQueue.main.async {
-                    self.isBusy = false
-                    self.state = next
-                }
-            }
-
+        URLSession.shared.dataTask(with: request) { data, _, error in
             if let error {
-                finish(.failed(message: "检查更新失败：\(error.localizedDescription)"))
+                completion(.failure(error))
                 return
             }
             guard let data,
-                  let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
-                finish(.failed(message: "检查更新失败：返回内容无法解析"))
-                return
-            }
-            guard let tag = json["tag_name"] as? String else {
-                let message = (json["message"] as? String) ?? "仓库暂无发布版本"
-                finish(.failed(message: "检查更新失败：\(message)"))
+                  let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                  let tag = json["tag_name"] as? String else {
+                completion(.failure(UpdateError.invalidResponse))
                 return
             }
 
@@ -143,15 +173,55 @@ final class UpdateChecker {
                     break
                 }
             }
-
-            if latest.isEmpty {
-                finish(.upToDate(current: Self.currentVersion))
-            } else if Self.isVersion(latest, newerThan: Self.currentVersion) {
-                finish(.available(latest: latest, download: download, page: page))
-            } else {
-                finish(.upToDate(current: Self.currentVersion))
-            }
+            completion(.success(RemoteRelease(latest: latest, download: download, page: page)))
         }.resume()
+    }
+
+    /// 备用通道：仓库 releases/ 目录里的 Gee-x.y.z.dmg（还没建 Release 时也能更新）
+    private func fetchBundledDMG(completion: @escaping (RemoteRelease?) -> Void) {
+        var request = URLRequest(url: Self.bundledDMGDirectoryAPI)
+        request.timeoutInterval = 15
+        request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        request.setValue("Gee/\(Self.currentVersion)", forHTTPHeaderField: "User-Agent")
+
+        URLSession.shared.dataTask(with: request) { data, _, error in
+            guard error == nil,
+                  let data,
+                  let items = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else {
+                completion(nil)
+                return
+            }
+
+            var best: (version: String, url: URL)?
+            for item in items {
+                guard let name = item["name"] as? String,
+                      name.lowercased().hasSuffix(".dmg"),
+                      name.lowercased().hasPrefix("gee-"),
+                      let raw = item["download_url"] as? String,
+                      let url = URL(string: raw) else { continue }
+                let base = (name as NSString).deletingPathExtension
+                let version = Self.normalized(String(base.dropFirst(4)))
+                guard !version.isEmpty else { continue }
+                if let current = best, !Self.isVersion(version, newerThan: current.version) { continue }
+                best = (version, url)
+            }
+
+            guard let best else {
+                completion(nil)
+                return
+            }
+            completion(RemoteRelease(latest: best.version, download: best.url, page: Self.releasesPageURL))
+        }.resume()
+    }
+
+    private enum UpdateError: LocalizedError {
+        case invalidResponse
+
+        var errorDescription: String? {
+            switch self {
+            case .invalidResponse: return "返回内容无法解析"
+            }
+        }
     }
 
     // MARK: - 下载
