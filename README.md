@@ -184,11 +184,11 @@ xattr -dr com.apple.quarantine /Applications/Gee.app
 ## 点赞
 
 - 为我点赞和打赏(微信&支付宝二合一)：
-![pay](https://www.evan.xin/wp-content/uploads/2025/05/wechat-alipay.png)
+- ![pay](https://www.evan.xin/wp-content/uploads/2025/05/wechat-alipay.png)
 
 ---
 
-<img width="422" height="434" alt="image" src="https://github.com/user-attachments/assets/377d6e73-9a50-403b-bed1-9dc494c96800" />
+- <img width="422" height="434" alt="image" src="https://github.com/user-attachments/assets/377d6e73-9a50-403b-bed1-9dc494c96800" />
 
 
 
