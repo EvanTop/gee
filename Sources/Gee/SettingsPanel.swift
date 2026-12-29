@@ -431,7 +431,7 @@ final class SettingsPanelController: NSWindowController {
 
     func present() {
         refresh()
-        UpdateChecker.shared.checkAutomaticallyIfNeeded()
+        UpdateChecker.shared.checkIfStale()
         NSApp.activate(ignoringOtherApps: true)
         window?.center()
         window?.makeKeyAndOrderFront(nil)

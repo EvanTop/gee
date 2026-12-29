@@ -174,7 +174,7 @@ final class AboutPanelController: NSWindowController {
 
     func present() {
         refreshVersionLink()
-        UpdateChecker.shared.checkAutomaticallyIfNeeded()
+        UpdateChecker.shared.checkIfStale()
         NSApp.activate(ignoringOtherApps: true)
         window?.center()
         window?.makeKeyAndOrderFront(nil)

@@ -53,13 +53,11 @@ final class UpdateChecker {
 
     static var currentVersionText: String { "v\(currentVersion)" }
 
-    /// 去掉前缀 v / V，只留版本数字串
+    /// 取出纯版本数字串：兼容 `v1.0`、`Gee_v1.0`、`Gee-1.0` 这类 tag
     private static func normalized(_ tag: String) -> String {
-        var text = tag.trimmingCharacters(in: .whitespacesAndNewlines)
-        while let first = text.first, first == "v" || first == "V" {
-            text.removeFirst()
-        }
-        return text
+        let text = tag.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let start = text.firstIndex(where: { $0.isNumber }) else { return "" }
+        return String(text[start...])
     }
 
     /// 逐段比较版本号，segment 多者更大
@@ -88,9 +86,14 @@ final class UpdateChecker {
 
     /// 启动时调用：距上次检查超过间隔才真正发起
     func checkAutomaticallyIfNeeded() {
+        checkIfStale(Self.automaticInterval)
+    }
+
+    /// 面板打开时调用：距上次检查超过 interval 才真正发起，避免频繁打 GitHub
+    func checkIfStale(_ interval: TimeInterval = 600) {
         let last = UserDefaults.standard.double(forKey: Self.lastCheckKey)
         let now = Date().timeIntervalSince1970
-        guard last <= 0 || now - last >= Self.automaticInterval else {
+        guard last <= 0 || now - last >= interval else {
             if case .idle = state { state = .upToDate(current: Self.currentVersion) }
             return
         }

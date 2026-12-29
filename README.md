@@ -39,9 +39,9 @@ Gee 只做一件事：桌面上留几个「看得见但几乎不存在」的框�
 
 ### 下载安装包（推荐）
 
-直接下载：[**Gee-1.0.dmg**](https://github.com/EvanTop/gee/raw/main/releases/Gee-1.0.dmg)（348 KB）
+直接下载：[**Gee-1.0.dmg**](https://github.com/EvanTop/gee/raw/main/releases/Gee-1.0.dmg)（348 KB，字节数 356551）
 
-- SHA-256：`9063a8dfcca7d2781428d03c78454e59f7d8fa675d8901c4320387fb2411c7e0`
+- SHA-256：`8fc0fe42ec0c6f383442115bfaadf3da19f93f36e780aced005d66287f171f92`
 - 也可以在 [Releases](https://github.com/EvanTop/gee/releases) 里找对应版本。
 
 打开 DMG 后，把 `Gee.app` 拖进「应用程序」即可。
@@ -73,7 +73,15 @@ open dist/Gee.app
 
 ## 版本更新
 
-设置面板最下方有「版本更新」区，随应用启动静默检查一次（6 小时内不重复请求），也可以在设置里手动点按钮。
+设置面板最下方有「版本更新」区。检查时机：
+
+| 时机 | 是否发请求 |
+|---|---|
+| 启动 5 秒后 | 距上次检查 ≥ 6 小时才请求 |
+| 打开设置面板 / 关于窗口 | 距上次检查 ≥ 10 分钟才请求 |
+| 点「检查更新」按钮 | 立即请求，不受间隔限制 |
+
+时间戳存在 `Gee.lastUpdateCheckAt`，所以正常使用时基本不用管，需要立刻确认时点一下按钮即可。
 
 - 检查源（两条通道并行，取版本更高的那个）：
   1. GitHub Release：`https://api.github.com/repos/EvanTop/gee/releases/latest`，下载资产里的 `.dmg`；
