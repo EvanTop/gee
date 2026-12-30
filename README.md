@@ -11,6 +11,7 @@ macOS 14+｜原生 AppKit 绘制｜无第三方依赖｜菜单栏常驻
 
 - 设计者：[Evan](https://evan.top)
 - 直接下载：[**Gee-1.0.dmg**](https://github.com/EvanTop/gee/releases/download/Gee_v1.0/Gee-1.0.dmg)
+- 直接下载：[**Gee-1.1.dmg**](https://github.com/EvanTop/gee/releases/download/Gee_v1.1/Gee-1.1.dmg)
 
 <img width="1220" height="686" alt="33" src="https://github.com/user-attachments/assets/703a6f07-4f86-44ca-a1c3-bc072be1f3b2" />
 
