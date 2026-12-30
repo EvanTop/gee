@@ -50,7 +50,7 @@ Gee 只做一件事：桌面上留几个「看得见但几乎不存在」的框�
 
 ## 下载安装
 
-直接下载：[**Gee-1.0.dmg**](https://github.com/EvanTop/gee/releases/download/Gee_v1.0/Gee-1.0.dmg)（348 KB，字节数 356551）
+直接下载：[**Gee-1.0.dmg**](https://github.com/EvanTop/gee/releases/download/Gee_v1.1/Gee-1.1.dmg)（348 KB，字节数 356551）
 
 - SHA-256：`8fc0fe42ec0c6f383442115bfaadf3da19f93f36e780aced005d66287f171f92`
 - 也可以在 [Releases](https://github.com/EvanTop/gee/releases) 里找对应版本。
