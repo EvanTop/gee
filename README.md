@@ -5,7 +5,7 @@
 [![MIT](https://img.shields.io/badge/license-MIT-black)](./LICENSE)
 [![下载量](https://img.shields.io/github/downloads/EvanTop/gee/total?label=%E4%B8%8B%E8%BD%BD&color=black)](https://github.com/EvanTop/gee/releases)
 
-把桌面变成文件夹的收纳分区 —— 拖入即移动，不留副本，不占 Dock。
+### 一款极简设计的 macOS 文件管理工具，可将文件夹映射到桌面
 
 macOS 14+｜原生 AppKit 绘制｜无第三方依赖｜菜单栏常驻
 
