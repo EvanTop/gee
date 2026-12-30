@@ -9,7 +9,9 @@
 
 macOS 14+｜原生 AppKit 绘制｜无第三方依赖｜菜单栏常驻
 
-- 设计者：[Evan](https://evan.top)
+## 记得给我星星✨ - 哈哈😝
+
+- 设计者：[Evan](https://evan.top) 
 - 直接下载：[**Gee-1.0.dmg**](https://github.com/EvanTop/gee/releases/download/Gee_v1.0/Gee-1.0.dmg)
 - 直接下载：[**Gee-1.1.dmg**](https://github.com/EvanTop/gee/releases/download/Gee_v1.1/Gee-1.1.dmg)
 - 直接下载：[**Gee-1.2.dmg**](https://github.com/EvanTop/gee/releases/download/Gee_v1.2/Gee-1.2.dmg)
