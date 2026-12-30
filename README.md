@@ -19,7 +19,8 @@ macOS 14+｜原生 AppKit 绘制｜无第三方依赖｜菜单栏常驻
 
 > ### 在这里看所有版本的更新内容 [Releases](https://github.com/EvanTop/gee/releases) 
 
-<img width="1220" height="686" alt="33" src="https://github.com/user-attachments/assets/703a6f07-4f86-44ca-a1c3-bc072be1f3b2" />
+<img width="1720" height="968" alt="gee" src="https://github.com/user-attachments/assets/53c2f7d7-a552-433c-ab86-f224c22cbc22" />
+
 
 
 
